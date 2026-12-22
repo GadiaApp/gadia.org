@@ -13,7 +13,7 @@ export const comparaison = [
   {
     sujet: 'Adresse',
     vous: 'Celle que vous choisirez',
-    nous: 'En gadia.net, ou votre propre domaine en option',
+    nous: 'En gadia.app, ou votre propre domaine en option',
   },
   {
     sujet: 'Mises à jour',
