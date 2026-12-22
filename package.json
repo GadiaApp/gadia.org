@@ -10,7 +10,7 @@
     "check": "astro check",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "links": "linkinator index.html --server-root dist --recurse --clean-urls --check-fragments --skip \"^https://\""
+    "links": "linkinator index.html --server-root dist --recurse --clean-urls --check-fragments --skip \"^(https://|mailto:)\""
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
