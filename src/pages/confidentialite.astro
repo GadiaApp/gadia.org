@@ -1,0 +1,53 @@
+---
+import { hebergeur } from '../content/legal';
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  titre="Confidentialité, Gadia"
+  description="Ce site ne dépose aucun cookie et ne mesure pas votre visite."
+>
+  <div class="cadre pt-8 pb-20">
+    <h1 class="text-[clamp(2.25rem,5vw,4rem)]">Confidentialité</h1>
+    <div class="textes mt-8 max-w-[65ch]">
+      <p class="text-xl">
+        Ce site présente Gadia. Il ne dépose aucun cookie, ne mesure pas votre visite et ne contient
+        ni formulaire, ni compte, ni publicité.
+      </p>
+      <h2>Contenus extérieurs</h2>
+      <p>
+        Les polices et les images sont servies avec le site. Aucune page ne charge de contenu depuis
+        un autre service.
+      </p>
+      <h2>Hébergement</h2>
+      <p>
+        Le site est hébergé par {hebergeur.nom}, aux États-Unis. Pour des raisons de sécurité,
+        GitHub enregistre l’adresse IP des visiteurs. Nous n’avons pas accès à ces enregistrements.
+        Le détail figure dans la{' '}
+        <a
+          class="underline underline-offset-4"
+          href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement"
+        >
+          déclaration de confidentialité de GitHub
+        </a>
+        .
+      </p>
+      <h2>Et dans l’application ?</h2>
+      <p>
+        Cette page ne concerne que le site de présentation. La façon dont Gadia traitera les données
+        des établissements est décrite dans la page{' '}
+        <a class="underline underline-offset-4" href="/hebergement">
+          Hébergement
+        </a>
+        .
+      </p>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .textes h2 {
+    margin: 2.5rem 0 0.75rem;
+    font-size: 1.625rem;
+  }
+</style>

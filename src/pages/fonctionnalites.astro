@@ -1,0 +1,105 @@
+---
+import Ouverture from '../components/Ouverture.astro';
+import { groupes } from '../content/fonctionnalites';
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  titre="Fonctionnalités prévues, Gadia"
+  description="Emploi du temps, appel, notes, devoirs : ce que Gadia prévoit pour sa première version, et ce qui viendra ensuite."
+>
+  <Ouverture titre="Ce que Gadia permettra de faire" couleur="ciel">
+    <p>
+      Rien n’est encore utilisable. Chaque fonction indique si elle est prévue dans la première
+      version ou si elle viendra ensuite. Le site s’adaptera au téléphone comme à l’ordinateur.
+    </p>
+  </Ouverture>
+
+  <nav class="cadre mt-6" aria-label="Dans cette page">
+    <ul class="-mx-3 flex flex-wrap">
+      {groupes.map(({ id, titre }) => (
+        <li>
+          <a
+            class="block px-3 py-2 underline underline-offset-4 hover:decoration-2"
+            href={`#${id}`}
+          >
+            {titre}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+
+  <div class="cadre pt-10 pb-20 lg:pt-16">
+    {groupes.map(({ id, titre, texte, premiere, ensuite, note }) => (
+      <section class="groupe" id={id} aria-labelledby={`${id}-titre`}>
+        <div>
+          <h2 id={`${id}-titre`}>{titre}</h2>
+          <p class="mt-4 max-w-[42ch]">{texte}</p>
+        </div>
+        <div class="grid content-start gap-8">
+          {premiere && (
+            <div>
+              <h3>Première version</h3>
+              <ul class="points">
+                {premiere.map((p) => (
+                  <li class="creneau t-prune">{p}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {ensuite && (
+            <div>
+              <h3>Ensuite</h3>
+              <ul class="points">
+                {ensuite.map((p) => (
+                  <li class="creneau t-libre">{p}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {note && <p class="t-soleil rounded-md p-5 font-semibold">{note}</p>}
+        </div>
+      </section>
+    ))}
+  </div>
+</Base>
+
+<style>
+  .groupe {
+    display: grid;
+    gap: 2rem;
+    border-top: 1px solid var(--trait);
+    padding-block: 2rem 4rem;
+  }
+  .groupe h2 {
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+  }
+  .groupe h3 {
+    font-size: 1.25rem;
+  }
+  .points {
+    display: grid;
+    gap: 6px;
+    margin-top: 0.75rem;
+  }
+  .points li {
+    padding: 0.9rem 1rem;
+    font-size: 1.0625rem;
+    color: var(--encre);
+  }
+  .points .t-prune {
+    color: #fff;
+  }
+  @media (min-width: 40rem) {
+    .points {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 64rem) {
+    .groupe {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      gap: 4rem;
+    }
+  }
+</style>

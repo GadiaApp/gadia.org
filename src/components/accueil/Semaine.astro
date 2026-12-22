@@ -1,0 +1,176 @@
+---
+import { site } from '../../config/site';
+import { accueil } from '../../content/accueil';
+const { entete } = accueil;
+
+const jours = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi'];
+const heures = ['8 h', '9 h', '10 h', '11 h', '14 h', '15 h'];
+
+/** [jour, heure, matière, détail, couleur], indices à partir de 0. */
+const cours: [number, number, string, string, string][] = [
+  [0, 5, 'Maths', 'M. Lenoir, 206', 'soleil'],
+  [1, 5, 'Musique', 'Mme Faure, 010', 'prune'],
+  [2, 5, 'Chorale', 'Mme Faure, 010', 'rose'],
+  [3, 0, 'Français', 'Mme Morel, 204', 'ciel'],
+  [3, 1, 'Anglais', 'M. Diallo, 112', 'rose'],
+  [3, 2, 'Libéré', '10 h', 'libre'],
+  [3, 3, 'Histoire', 'Mme Petit, 208', 'prune'],
+  [3, 4, 'SVT', 'M. Garnier, 302', 'ciel'],
+  [3, 5, 'EPS', 'M. Roy, gymnase', 'soleil'],
+  [4, 0, 'Histoire', 'Mme Petit, 208', 'prune'],
+  [4, 1, 'Français', 'Mme Morel, 204', 'ciel'],
+  [4, 2, 'Espagnol', 'Mme Vidal, 115', 'rose'],
+  [4, 3, 'Techno', 'M. Blanc, 301', 'ciel'],
+  [4, 4, 'Maths', 'M. Lenoir, 206', 'soleil'],
+  [4, 5, 'Anglais', 'M. Diallo, 112', 'rose'],
+];
+---
+
+<div class="cadre pb-6">
+  <div class="semaine">
+    <div class="titre t-framboise">
+      <h1>{entete.titre}</h1>
+      <p class="font-semibold">{entete.etat}</p>
+    </div>
+    <div class="chapo">
+      <p>{entete.texte}</p>
+      <a class="bouton bg-prune text-white" href={site.github}>
+        {entete.action}
+      </a>
+    </div>
+    {jours.map((jour, j) => (
+      <div class:list={['jour', { debut: j < 3 }]} style={`--j:${j}`} aria-hidden="true">
+        {jour}
+      </div>
+    ))}
+    {heures.map((heure, h) => (
+      <div class="heure" style={`--h:${h}`} aria-hidden="true">
+        {heure}
+      </div>
+    ))}
+    {cours.map(([j, h, matiere, detail, couleur]) => (
+      <div
+        class:list={[
+          'creneau cours',
+          `t-${couleur}`,
+          { debut: j < 3, deplace: j === 4 && h === 4 },
+        ]}
+        style={`--j:${j};--h:${h}`}
+        aria-hidden="true"
+      >
+        <b>{matiere}</b>
+        {detail}
+      </div>
+    ))}
+  </div>
+  <p class="legende text-douce mt-3 text-[0.9375rem]">{entete.legende}</p>
+</div>
+
+<style>
+  .semaine {
+    --ligne: 5.5rem;
+    display: grid;
+    gap: 6px;
+    grid-template-columns: 2.75rem repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto auto repeat(6, var(--ligne));
+  }
+  .titre {
+    grid-area: 1 / 1 / 2 / -1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.5rem;
+    min-height: 17rem;
+    padding: clamp(1.25rem, 2.4vw, 2.25rem);
+    border-radius: 6px;
+  }
+  h1 {
+    font-size: clamp(2.5rem, 5vw, 4.375rem);
+    line-height: 1.02;
+  }
+  .chapo {
+    grid-area: 2 / 1 / 3 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 1.25rem;
+    padding: 0.75rem 0.25rem 1.75rem;
+    font-size: 1.1875rem;
+    line-height: 1.5;
+  }
+  .chapo p {
+    max-width: 46ch;
+  }
+  .chapo a {
+    font-size: 1.0625rem;
+  }
+  .jour {
+    grid-row: 3;
+    grid-column: calc(var(--j) - 1);
+    padding-left: 0.25rem;
+    font-weight: 600;
+  }
+  .heure {
+    grid-row: calc(var(--h) + 4);
+    grid-column: 1;
+    border-top: 1px solid var(--trait);
+    padding-top: 0.25rem;
+    font-size: 0.9375rem;
+    color: var(--encre-douce);
+  }
+  .cours {
+    grid-row: calc(var(--h) + 4);
+    grid-column: calc(var(--j) - 1);
+    overflow: hidden;
+  }
+  .debut {
+    display: none;
+  }
+  /* L'état final est dans le HTML : l'animation rejoue seulement le trajet. */
+  .deplace {
+    z-index: 1;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .deplace {
+      animation: deplacer 1s 1.1s cubic-bezier(0.6, 0, 0.2, 1) both;
+    }
+  }
+  @keyframes deplacer {
+    from {
+      transform: translate(calc(-100% - 6px), calc(-200% - 12px));
+    }
+  }
+  @media (min-width: 64rem) {
+    .semaine {
+      --ligne: 6.25rem;
+      grid-template-columns: 2.75rem repeat(5, minmax(0, 1fr));
+      grid-template-rows: 2.25rem repeat(6, var(--ligne));
+    }
+    .titre {
+      grid-area: 2 / 2 / 5 / 5;
+      min-height: 0;
+    }
+    .chapo {
+      grid-area: 5 / 2 / 7 / 5;
+      padding-block: 0;
+    }
+    .jour {
+      grid-row: 1;
+      grid-column: calc(var(--j) + 2);
+    }
+    .heure {
+      grid-row: calc(var(--h) + 2);
+    }
+    .cours {
+      grid-row: calc(var(--h) + 2);
+      grid-column: calc(var(--j) + 2);
+    }
+    .debut {
+      display: block;
+    }
+    .legende {
+      margin-left: calc(2.75rem + 6px);
+    }
+  }
+</style>

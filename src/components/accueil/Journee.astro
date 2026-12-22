@@ -1,0 +1,222 @@
+---
+import { accueil } from '../../content/accueil';
+const { journee } = accueil;
+const eleves = [
+  ['Aubert Zoé', 'Présente'],
+  ['Benali Sami', 'Absent'],
+  ['Costa Inès', 'Présente'],
+  ['Dupuis Noé', 'En retard'],
+];
+const absences = [
+  ['Mardi, 10 h', 'Anglais', 'Rendez-vous médical', 'Justifiée'],
+  ['Lundi, 8 h', 'Français', 'Aucun motif', 'À justifier'],
+];
+---
+
+<section class="section" aria-labelledby="journee">
+  <div class="cadre">
+    <h2 id="journee">{journee.titre}</h2>
+    <p class="text-douce mt-4 max-w-[60ch] text-lg">{journee.intro}</p>
+
+    <div class="mt-12">
+      <article class="moment">
+        <p class="heure">{journee.appel.heure}</p>
+        <div class="recit">
+          <h3>{journee.appel.titre}</h3>
+          <p>{journee.appel.texte}</p>
+        </div>
+        <figure>
+          <div class="ecran">
+            <p class="barre">
+              <b>Appel, 4e B</b>
+              <span>Hors réseau</span>
+            </p>
+            <ul>
+              {eleves.map(([nom, etat]) => (
+                <li class="ligne">
+                  <span>{nom}</span>
+                  <span
+                    class:list={[
+                      'etat',
+                      etat === 'Absent' && 't-framboise',
+                      etat === 'En retard' && 't-soleil',
+                    ]}
+                  >
+                    {etat}
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <p class="t-prune pied">Appel gardé, envoi au retour du réseau</p>
+          </div>
+          <figcaption>Maquette, noms fictifs</figcaption>
+        </figure>
+      </article>
+
+      <article class="moment">
+        <p class="heure">{journee.deplacement.heure}</p>
+        <div class="recit">
+          <h3>{journee.deplacement.titre}</h3>
+          <p>{journee.deplacement.texte}</p>
+        </div>
+        <figure>
+          <div class="trajet">
+            <div class="creneau t-libre">
+              <b>Jeudi, 10 h</b>Maths, déplacé
+            </div>
+            <svg viewBox="0 0 120 90" aria-hidden="true">
+              <path
+                d="M4 12 C 80 12, 60 74, 108 74 M94 62 l14 12 l-14 12"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              ></path>
+            </svg>
+            <div class="creneau t-soleil arrivee">
+              <b>Vendredi, 14 h</b>Maths, salle 206
+            </div>
+          </div>
+          <figcaption>Maquette, noms fictifs</figcaption>
+        </figure>
+      </article>
+
+      <article class="moment">
+        <p class="heure">{journee.parent.heure}</p>
+        <div class="recit">
+          <h3>{journee.parent.titre}</h3>
+          <p>{journee.parent.texte}</p>
+        </div>
+        <figure>
+          <div class="ecran">
+            <p class="onglets">
+              <b>Léna, 4e B</b>
+              <span>Hugo, 6e A</span>
+            </p>
+            <ul>
+              {absences.map(([date, cours, motif, etat]) => (
+                <li class="ligne">
+                  <span>
+                    <strong>{date}</strong>, {cours}
+                    <small>{motif}</small>
+                  </span>
+                  <span class:list={['etat', etat === 'Justifiée' ? 't-ciel' : 't-rose']}>
+                    {etat}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <figcaption>Maquette, noms fictifs</figcaption>
+        </figure>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .moment {
+    display: grid;
+    gap: 1.25rem;
+    border-top: 1px solid var(--trait);
+    padding-block: 1.25rem 3.5rem;
+  }
+  .moment:last-child {
+    padding-bottom: 0;
+  }
+  .heure {
+    font:
+      700 clamp(2.25rem, 5vw, 4rem) / 1 var(--font-titre, 'Gabarito Variable'),
+      sans-serif;
+    color: var(--framboise);
+  }
+  @media (prefers-color-scheme: dark) {
+    .heure {
+      color: var(--rose);
+    }
+  }
+  .recit p {
+    margin-top: 1rem;
+    max-width: 52ch;
+  }
+  figcaption {
+    margin-top: 0.5rem;
+    font-size: 0.9375rem;
+    color: var(--encre-douce);
+  }
+  .ecran {
+    overflow: hidden;
+    border: 2px solid var(--encre);
+    border-radius: 10px;
+  }
+  .barre,
+  .ligne {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.6rem 1rem;
+  }
+  .barre span {
+    font-size: 0.9375rem;
+    color: var(--encre-douce);
+  }
+  .ligne {
+    border-top: 1px solid var(--trait);
+    min-height: 3.25rem;
+    line-height: 1.35;
+  }
+  .ligne small {
+    display: block;
+    font-size: 0.9375rem;
+    color: var(--encre-douce);
+  }
+  .etat {
+    flex: none;
+    border-radius: 6px;
+    padding: 0.25rem 0.6rem;
+    font-size: 0.9375rem;
+  }
+  .pied {
+    padding: 0.75rem 1rem;
+    text-align: center;
+    font-weight: 600;
+  }
+  .onglets {
+    display: flex;
+  }
+  .onglets > * {
+    flex: 1;
+    padding: 0.75rem 1rem;
+  }
+  .onglets b {
+    box-shadow: inset 0 -4px var(--framboise);
+  }
+  .onglets span {
+    color: var(--encre-douce);
+  }
+  .trajet {
+    display: grid;
+    grid-template-columns: 1fr 3.5rem 1fr;
+    align-items: start;
+    gap: 0.5rem;
+  }
+  .trajet .creneau {
+    min-height: 6.25rem;
+  }
+  .trajet svg {
+    margin-top: 2.5rem;
+    width: 100%;
+  }
+  .arrivee {
+    margin-top: 4rem;
+  }
+  @media (min-width: 64rem) {
+    .moment {
+      grid-template-columns: 8.5rem minmax(0, 1fr) minmax(0, 27rem);
+      gap: 2.5rem;
+      padding-block: 1.75rem 5rem;
+    }
+  }
+</style>

@@ -1,0 +1,58 @@
+---
+import { accueil } from '../../content/accueil';
+const { donnees } = accueil;
+---
+
+<section class="section bg-nuit text-white" aria-labelledby="donnees">
+  <div class="cadre grid gap-12 lg:grid-cols-2 lg:gap-20">
+    <div>
+      <h2 id="donnees">{donnees.titre}</h2>
+      <p class="mt-6 max-w-[52ch] text-lg">{donnees.texte}</p>
+      <a class="lien mt-6" href="/hebergement">
+        {donnees.lien}
+      </a>
+    </div>
+    <div>
+      <div class="ecoles" aria-hidden="true">
+        {[
+          ['Collège A', 'ciel'],
+          ['Lycée B', 'soleil'],
+          ['Collège C', 'rose'],
+        ].map(([nom, couleur]) => (
+          <div>
+            <div class={`creneau t-${couleur}`}>
+              <b>{nom}</b>Son instance
+            </div>
+            <div class="base">Sa base</div>
+          </div>
+        ))}
+      </div>
+      <dl class="mt-10">
+        {donnees.modes.map(({ nom, texte }) => (
+          <div class="border-t border-white/35 py-5">
+            <dt class="font-titre text-2xl font-bold">{nom}</dt>
+            <dd class="mt-1 max-w-[56ch]">{texte}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ecoles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(0.75rem, 2vw, 1.75rem);
+  }
+  .creneau {
+    min-height: 6.5rem;
+  }
+  .base {
+    margin-top: 6px;
+    border: 2px solid rgb(255 255 255 / 0.7);
+    border-radius: 6px;
+    padding: 0.6rem 0.75rem;
+    font-size: 0.9375rem;
+  }
+</style>

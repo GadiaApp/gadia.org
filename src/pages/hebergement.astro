@@ -1,0 +1,92 @@
+---
+import Comparatif from '../components/Comparatif.astro';
+import Ouverture from '../components/Ouverture.astro';
+import {
+  comparaison,
+  confidentialite,
+  installation,
+  responsabilites,
+} from '../content/hebergement';
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  titre="Hébergement et données, Gadia"
+  description="Chez vous ou chez nous : comment Gadia s’installera, où seront les données et qui sera responsable de quoi."
+>
+  <Ouverture titre="Hébergé où vous le décidez" couleur="soleil">
+    <p>
+      Chaque établissement aura sa propre instance et sa propre base de données. Cette page décrit
+      ce que nous construisons : rien n’est encore publié, et l’offre hébergée n’est pas ouverte.
+    </p>
+  </Ouverture>
+
+  <section class="cadre section" aria-labelledby="comparer">
+    <h2 id="comparer">Chez vous ou chez nous</h2>
+    <p class="mt-4 mb-10 max-w-[60ch] text-lg">
+      Le passage de l’un à l’autre est prévu, grâce à un format de sauvegarde commun.
+    </p>
+    <Comparatif legende="Comparaison des deux hébergements" lignes={comparaison} />
+  </section>
+
+  <section class="section bg-nuit text-white" aria-labelledby="installer">
+    <div class="cadre">
+      <h2 id="installer">Une installation chez vous</h2>
+      <p class="mt-4 max-w-[60ch] text-lg">
+        Aperçu : ces commandes ne sont pas encore disponibles.
+      </p>
+      <ol class="mt-10 grid gap-10 lg:grid-cols-3 lg:gap-8">
+        {installation.map(({ titre, texte, commande }, i) => (
+          <li class="border-t border-white/35 pt-5">
+            <h3>
+              {i + 1}. {titre}
+            </h3>
+            <p class="mt-3 max-w-[44ch]">{texte}</p>
+            {commande && (
+              <p class="mt-5">
+                <code class="block rounded-md bg-black/35 px-4 py-3 text-lg">{commande}</code>
+              </p>
+            )}
+          </li>
+        ))}
+      </ol>
+      <p class="mt-10 max-w-[70ch]">Un déploiement sur Kubernetes est aussi prévu.</p>
+    </div>
+  </section>
+
+  <section class="cadre section" aria-labelledby="responsabilites">
+    <h2 id="responsabilites">Qui sera responsable de quoi</h2>
+    <p class="mt-4 mb-10 max-w-[60ch] text-lg">
+      Dans les deux cas, l’établissement reste responsable du traitement de ses données.
+    </p>
+    <Comparatif legende="Répartition des responsabilités" lignes={responsabilites} />
+  </section>
+
+  <section class="section bg-teinte" aria-labelledby="confidentialite">
+    <div class="cadre grid gap-12 lg:grid-cols-2 lg:gap-20">
+      <div>
+        <h2 id="confidentialite">Les données des élèves</h2>
+        <ul class="mt-8">
+          {confidentialite.map((c) => (
+            <li class="border-trait border-t py-3">{c}</li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h2>Le calcul des emplois du temps</h2>
+        <p class="mt-8">
+          Le moteur de calcul automatique sera hébergé par nous et n’est pas open source. Il recevra
+          des identifiants techniques, sans nom d’élève ni de professeur.
+        </p>
+        <p class="mt-4">
+          Les établissements hébergés chez eux pourraient s’y connecter, selon des conditions qui ne
+          sont pas encore fixées. Son protocole sera ouvert, pour permettre d’autres moteurs.
+        </p>
+        <p class="mt-4">
+          Sans ce moteur, l’import et la construction à la main de l’emploi du temps resteront
+          disponibles.
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>

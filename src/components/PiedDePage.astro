@@ -1,0 +1,45 @@
+---
+import Valbion from '../assets/valbion.svg';
+import { site } from '../config/site';
+import Logo from './Logo.astro';
+---
+
+<footer class="border-trait border-t">
+  <div class="cadre flex flex-wrap items-center justify-between gap-x-10 gap-y-4 py-10">
+    <div>
+      <Logo />
+      <p class="text-douce mt-2 text-[0.9375rem]">
+        Logiciel libre sous licence {site.licence}, en développement.
+      </p>
+    </div>
+    <nav aria-label="Pied de page">
+      <ul class="-mx-3 flex flex-wrap">
+        {[...site.navigation, ...site.legal, { texte: 'GitHub', href: site.github }].map(
+          ({ texte, href }) => (
+            <li>
+              <a class="block px-3 py-2.5 underline-offset-4 hover:underline" href={href}>
+                {texte}
+              </a>
+            </li>
+          ),
+        )}
+      </ul>
+    </nav>
+    <p class="flex w-full items-center gap-2.5">
+      Un projet
+      <Valbion class="valbion" width="103" height="24" role="img" aria-label={site.editeur} />
+    </p>
+  </div>
+</footer>
+
+<style>
+  /* Couleurs de la marque Valbion : brun sur clair, pêche sur sombre. */
+  .valbion {
+    color: #43301c;
+  }
+  @media (prefers-color-scheme: dark) {
+    .valbion {
+      color: #ffd0a0;
+    }
+  }
+</style>

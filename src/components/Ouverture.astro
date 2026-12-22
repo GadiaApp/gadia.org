@@ -1,0 +1,16 @@
+---
+interface Props {
+  titre: string;
+  couleur: 'ciel' | 'soleil' | 'rose' | 'prune';
+}
+const { titre, couleur } = Astro.props;
+---
+
+<div class="cadre">
+  <div class={`t-${couleur} grid gap-6 rounded-md p-6 md:p-10 lg:grid-cols-[1.2fr_1fr] lg:gap-16`}>
+    <h1 class="text-[clamp(2.25rem,5vw,4rem)]">{titre}</h1>
+    <div class="max-w-[56ch] self-end text-lg">
+      <slot />
+    </div>
+  </div>
+</div>
