@@ -15,8 +15,14 @@ import Base from '../layouts/Base.astro';
         <div class="border-trait grid gap-x-8 border-t py-4 sm:grid-cols-[16rem_1fr]">
           <dt class="font-semibold">{libelle}</dt>
           <dd>
-            {valeur ?? (
+            {valeur === null ? (
               <span class="t-soleil rounded px-2 py-0.5">À compléter avant la mise en ligne</span>
+            ) : valeur.includes('@') ? (
+              <a class="underline underline-offset-4" href={`mailto:${valeur}`}>
+                {valeur}
+              </a>
+            ) : (
+              valeur
             )}
           </dd>
         </div>

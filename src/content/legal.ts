@@ -6,8 +6,8 @@ export const legal: Record<string, { libelle: string; valeur: string | null }> =
   editeur: { libelle: 'Éditeur', valeur: 'Valbion' },
   statut: { libelle: 'Forme juridique', valeur: null },
   adresse: { libelle: 'Adresse', valeur: null },
-  contact: { libelle: 'Contact', valeur: null },
-  directeur: { libelle: 'Directeur de la publication', valeur: null },
+  contact: { libelle: 'Contact', valeur: 'contact@valbion.com' },
+  directeur: { libelle: 'Directeur de la publication', valeur: 'Lucas ESPIET, président' },
 };
 
 export const hebergeur = {
