@@ -1,0 +1,95 @@
+---
+interface Props {
+  legende: string;
+  lignes: { sujet: string; vous: string; nous: string }[];
+}
+const { legende, lignes } = Astro.props;
+---
+
+<table>
+  <caption class="sr-only">{legende}</caption>
+  <thead>
+    <tr>
+      <td></td>
+      <th scope="col">
+        <span class="t-ciel">Chez vous</span>
+      </th>
+      <th scope="col">
+        <span class="t-soleil">Chez nous</span>
+      </th>
+    </tr>
+  </thead>
+  <tbody>
+    {lignes.map(({ sujet, vous, nous }) => (
+      <tr>
+        <th scope="row">{sujet}</th>
+        <td>{vous}</td>
+        <td>{nous}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+<style>
+  table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    text-align: left;
+  }
+  thead td {
+    width: 24%;
+  }
+  thead th {
+    padding: 0 3px 0.5rem;
+  }
+  thead span {
+    display: block;
+    border-radius: 6px;
+    padding: 0.75rem 1rem;
+    font:
+      700 1.25rem/1.2 var(--font-titre, 'Gabarito Variable'),
+      sans-serif;
+  }
+  tbody th,
+  tbody td {
+    border-top: 1px solid var(--trait);
+    padding: 1rem;
+    vertical-align: top;
+    line-height: 1.45;
+  }
+  tbody th {
+    padding-left: 0;
+  }
+  tbody tr:first-child > * {
+    border-top: 0;
+  }
+  /* Sur téléphone, le sujet passe au-dessus de ses deux réponses. */
+  @media (max-width: 47.99rem) {
+    table,
+    thead,
+    tbody {
+      display: block;
+    }
+    tr {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    thead td {
+      display: none;
+    }
+    tbody tr {
+      border-top: 1px solid var(--trait);
+      padding-block: 0.75rem;
+    }
+    tbody th {
+      grid-column: 1 / -1;
+      padding-bottom: 0.25rem;
+    }
+    tbody th,
+    tbody td {
+      border: 0;
+      padding: 0.25rem 0.5rem 0.25rem 0;
+    }
+  }
+</style>

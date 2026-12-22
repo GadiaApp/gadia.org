@@ -1,0 +1,44 @@
+---
+import { site } from '../config/site';
+import { hebergeur, legal } from '../content/legal';
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  titre="Mentions légales, Gadia"
+  description="Éditeur, hébergeur et licence du site gadia.org."
+>
+  <div class="cadre pt-8 pb-20">
+    <h1 class="text-[clamp(2.25rem,5vw,4rem)]">Mentions légales</h1>
+    <dl class="mt-10 max-w-3xl">
+      {Object.values(legal).map(({ libelle, valeur }) => (
+        <div class="border-trait grid gap-x-8 border-t py-4 sm:grid-cols-[16rem_1fr]">
+          <dt class="font-semibold">{libelle}</dt>
+          <dd>
+            {valeur ?? (
+              <span class="t-soleil rounded px-2 py-0.5">À compléter avant la mise en ligne</span>
+            )}
+          </dd>
+        </div>
+      ))}
+      <div class="border-trait grid gap-x-8 border-t py-4 sm:grid-cols-[16rem_1fr]">
+        <dt class="font-semibold">Hébergeur du site</dt>
+        <dd>
+          {hebergeur.nom}
+          <br />
+          {hebergeur.adresse}
+        </dd>
+      </div>
+      <div class="border-trait grid gap-x-8 border-t py-4 sm:grid-cols-[16rem_1fr]">
+        <dt class="font-semibold">Licence</dt>
+        <dd>
+          Le code de ce site est publié sous licence {site.licence}, sur{' '}
+          <a class="underline underline-offset-4" href={site.github}>
+            GitHub
+          </a>
+          .
+        </dd>
+      </div>
+    </dl>
+  </div>
+</Base>

@@ -1,0 +1,66 @@
+---
+import { site } from '../../config/site';
+import { accueil } from '../../content/accueil';
+import { etapes } from '../../content/etapes';
+const { libre, avancement } = accueil;
+const enCours = etapes.findIndex((e) => e.statut === 'en cours');
+const debut = Math.max(0, enCours);
+const extrait = etapes.slice(debut, debut + 5);
+---
+
+<section class="section" aria-labelledby="libre">
+  <div class="cadre grid gap-8 lg:grid-cols-2 lg:gap-20">
+    <h2 id="libre">{libre.titre}</h2>
+    <div class="max-w-[60ch]">
+      <p class="text-lg">{libre.texte}</p>
+      <p class="mt-4">{libre.exception}</p>
+      <a class="bouton bg-prune mt-7 text-white" href={site.github}>
+        {libre.lien}
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-teinte" aria-labelledby="avancement">
+  <div class="cadre">
+    <h2 id="avancement">{avancement.titre}</h2>
+    <p class="mt-4 max-w-[60ch] text-lg">{avancement.texte}</p>
+    <ol class="mt-10" start={debut + 1}>
+      {extrait.map(({ titre, statut }) => (
+        <li class={statut === 'en cours' ? 't-framboise' : 'suite'}>
+          <span class="font-titre text-xl leading-tight font-bold">{titre}</span>
+          <span class="statut">{statut === 'en cours' ? 'En cours' : 'À venir'}</span>
+        </li>
+      ))}
+    </ol>
+    <a class="lien mt-6" href="/avancement">
+      {avancement.lien}
+    </a>
+  </div>
+</section>
+
+<style>
+  ol {
+    display: grid;
+    gap: 6px;
+  }
+  li {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.75rem;
+    border-radius: 6px;
+    padding: 1rem;
+  }
+  .suite {
+    border: 2px dashed var(--encre-douce);
+  }
+  @media (min-width: 64rem) {
+    ol {
+      grid-template-columns: 2fr repeat(4, minmax(0, 1fr));
+    }
+    li {
+      min-height: 11rem;
+    }
+  }
+</style>

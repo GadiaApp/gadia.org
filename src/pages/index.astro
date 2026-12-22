@@ -1,0 +1,19 @@
+---
+import Donnees from '../components/accueil/Donnees.astro';
+import EmploiDuTemps from '../components/accueil/EmploiDuTemps.astro';
+import Journee from '../components/accueil/Journee.astro';
+import LibreEtAvancement from '../components/accueil/LibreEtAvancement.astro';
+import Profils from '../components/accueil/Profils.astro';
+import Semaine from '../components/accueil/Semaine.astro';
+import { accueil } from '../content/accueil';
+import Base from '../layouts/Base.astro';
+---
+
+<Base titre={accueil.titrePage} description={accueil.description}>
+  <Semaine />
+  <Journee />
+  <Profils />
+  <EmploiDuTemps />
+  <Donnees />
+  <LibreEtAvancement />
+</Base>

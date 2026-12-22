@@ -1,0 +1,252 @@
+---
+import { accueil } from '../../content/accueil';
+const { emploi } = accueil;
+
+const jours = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi'];
+type Case =
+  | { type: 'cours'; matiere: string; salle: string; couleur: string }
+  | { type: 'libre' }
+  | { type: 'conflit'; raison: string }
+  | { type: 'mobile' };
+
+const cours = (matiere: string, salle: string, couleur: string): Case => ({
+  type: 'cours',
+  matiere,
+  salle,
+  couleur,
+});
+const conflit = (raison: string): Case => ({ type: 'conflit', raison });
+
+const grille: { heure: string; cases: Case[] }[] = [
+  {
+    heure: '8 h',
+    cases: [
+      cours('Anglais', '112', 'rose'),
+      conflit('M. Lenoir est en 3e A'),
+      cours('Français', '204', 'ciel'),
+      cours('EPS', 'Gymnase', 'prune'),
+      { type: 'libre' },
+    ],
+  },
+  {
+    heure: '9 h',
+    cases: [
+      cours('Français', '204', 'ciel'),
+      cours('SVT', '302', 'ciel'),
+      conflit('Salle 206 occupée'),
+      { type: 'mobile' },
+      cours('Histoire', '208', 'prune'),
+    ],
+  },
+  {
+    heure: '10 h',
+    cases: [
+      { type: 'libre' },
+      cours('Histoire', '208', 'prune'),
+      cours('Anglais', '112', 'rose'),
+      cours('Français', '204', 'ciel'),
+      conflit('Salle 206 occupée'),
+    ],
+  },
+  {
+    heure: '11 h',
+    cases: [
+      cours('Techno', '301', 'ciel'),
+      { type: 'libre' },
+      cours('EPS', 'Gymnase', 'prune'),
+      conflit('M. Lenoir est en 5e C'),
+      cours('Espagnol', '115', 'rose'),
+    ],
+  },
+];
+---
+
+<section class="section" aria-labelledby="emploi">
+  <div class="cadre">
+    <h2 id="emploi">{emploi.titre}</h2>
+    <p class="mt-4 max-w-[60ch] text-lg">{emploi.intro}</p>
+
+    <figure class="mt-10">
+      <table id="demo-emploi">
+        <caption class="sr-only">Emploi du temps fictif de la 4e B, le matin</caption>
+        <thead>
+          <tr>
+            <td></td>
+            {jours.map((jour, j) => (
+              <th scope="col" class:list={{ large: j === 0 || j === 2 }}>
+                {jour}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {grille.map(({ heure, cases }) => (
+            <tr>
+              <th scope="row">{heure}</th>
+              {cases.map((c, j) => (
+                <td
+                  class:list={{ large: j === 0 || j === 2 }}
+                  data-place={c.type === 'libre' || c.type === 'mobile' ? '' : undefined}
+                  data-nom={`${jours[j]} ${heure}`}
+                >
+                  {c.type === 'cours' && (
+                    <div class={`creneau t-${c.couleur}`}>
+                      <b>{c.matiere}</b>
+                      {c.salle}
+                    </div>
+                  )}
+                  {c.type === 'mobile' && (
+                    <div class="creneau t-soleil choisi">
+                      <b>Maths</b>206
+                    </div>
+                  )}
+                  {c.type === 'libre' && (
+                    <div class="creneau t-libre">
+                      <b>Libre</b>
+                    </div>
+                  )}
+                  {c.type === 'conflit' && <div class="creneau conflit">{c.raison}</div>}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <figcaption class="mt-3">
+        <p id="demo-etat" class="font-semibold" aria-live="polite">
+          Maths, M. Lenoir : jeudi 9 h.
+        </p>
+        <p class="text-douce text-[0.9375rem]">{emploi.legende}</p>
+      </figcaption>
+    </figure>
+
+    <div class="mt-16 grid gap-10 lg:grid-cols-[1fr_1fr_1.2fr] lg:gap-14">
+      {[emploi.premiere, emploi.ensuite].map(({ titre, points }) => (
+        <div>
+          <h3>{titre}</h3>
+          <ul class="mt-4">
+            {points.map((point) => (
+              <li class="border-trait border-t py-2.5 leading-snug">{point}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+      <div class="t-soleil self-start rounded-md p-6 lg:p-8">
+        <h3 class="text-3xl! lg:text-4xl!">{emploi.principe}</h3>
+        <p class="mt-4">{emploi.principeTexte}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const table = document.querySelector<HTMLTableElement>('#demo-emploi');
+  const etat = document.querySelector('#demo-etat');
+  const places = [...(table?.querySelectorAll<HTMLTableCellElement>('[data-place]') ?? [])];
+  const mobile = table?.querySelector<HTMLElement>('.choisi');
+
+  /** Transforme chaque place libre en bouton. Sans JavaScript, la grille reste lisible telle quelle. */
+  function proposer() {
+    for (const place of places) {
+      if (!mobile || place.contains(mobile)) continue;
+      const bouton = document.createElement('button');
+      bouton.type = 'button';
+      bouton.className = 'creneau t-libre';
+      bouton.innerHTML = `<b>Libre</b> Placer ici<span class="sr-only"> le cours de maths, ${place.dataset.nom}</span>`;
+      bouton.addEventListener('click', () => deplacer(place));
+      place.replaceChildren(bouton);
+    }
+  }
+
+  function deplacer(place: HTMLTableCellElement) {
+    if (!mobile || !etat) return;
+    const avant = mobile.getBoundingClientRect();
+    place.replaceChildren(mobile);
+    proposer();
+    const apres = mobile.getBoundingClientRect();
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      mobile.animate(
+        [
+          {
+            transform: `translate(${avant.left - apres.left}px, ${avant.top - apres.top}px)`,
+          },
+          { transform: 'none' },
+        ],
+        { duration: 450, easing: 'cubic-bezier(.6,0,.2,1)' },
+      );
+    }
+    mobile.focus({ preventScroll: true });
+    etat.textContent = `Maths, M. Lenoir : ${place.dataset.nom?.toLowerCase()}.`;
+  }
+
+  if (mobile) mobile.tabIndex = -1;
+  proposer();
+</script>
+
+<style is:global>
+  #demo-emploi {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 6px;
+    margin-inline: -6px;
+    width: calc(100% + 12px);
+  }
+  #demo-emploi thead td {
+    width: 2.75rem;
+  }
+  #demo-emploi th {
+    text-align: left;
+    font-weight: 600;
+  }
+  #demo-emploi th[scope='row'] {
+    vertical-align: top;
+    border-top: 1px solid var(--trait);
+    font-weight: 400;
+    font-size: 0.9375rem;
+    color: var(--encre-douce);
+  }
+  #demo-emploi td {
+    height: 5.25rem;
+    vertical-align: top;
+  }
+  #demo-emploi thead td {
+    height: auto;
+  }
+  #demo-emploi .creneau {
+    display: block;
+    width: 100%;
+    height: 5.25rem;
+    text-align: left;
+  }
+  #demo-emploi .choisi {
+    position: relative;
+    z-index: 1;
+    outline: 3px solid var(--encre);
+    outline-offset: -3px;
+  }
+  #demo-emploi .conflit {
+    color: var(--encre-douce);
+    background: repeating-linear-gradient(-45deg, var(--fond-teinte) 0 8px, var(--fond) 8px 16px);
+  }
+  #demo-emploi button {
+    cursor: pointer;
+    color: var(--encre);
+  }
+  #demo-emploi button:hover {
+    border-style: solid;
+    border-color: var(--encre);
+  }
+  @media (max-width: 47.99rem) {
+    #demo-emploi .large {
+      display: none;
+    }
+    #demo-emploi .creneau {
+      padding: 0.5rem;
+      font-size: 0.875rem;
+    }
+    #demo-emploi .creneau b {
+      font-size: 1.0625rem;
+    }
+  }
+</style>

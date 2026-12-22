@@ -1,0 +1,29 @@
+---
+import { site } from '../config/site';
+import Logo from './Logo.astro';
+const ici = Astro.url.pathname.replace(/(\.html|\/)$/, '');
+---
+
+<header class="cadre flex flex-wrap items-center justify-between gap-x-8 gap-y-1 py-4">
+  <Logo />
+  <nav aria-label="Principale">
+    <ul class="-mx-2 flex flex-wrap">
+      {site.navigation.map(({ texte, href }) => (
+        <li>
+          <a
+            class="block px-2 py-2.5 underline-offset-4 hover:underline aria-[current=page]:underline sm:px-3"
+            href={href}
+            aria-current={ici === href ? 'page' : undefined}
+          >
+            {texte}
+          </a>
+        </li>
+      ))}
+      <li>
+        <a class="block px-2 py-2.5 underline-offset-4 hover:underline sm:px-3" href={site.github}>
+          GitHub
+        </a>
+      </li>
+    </ul>
+  </nav>
+</header>

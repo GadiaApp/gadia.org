@@ -1,0 +1,95 @@
+---
+import Ouverture from '../components/Ouverture.astro';
+import { site } from '../config/site';
+import { etapes, type Statut } from '../content/etapes';
+import Base from '../layouts/Base.astro';
+
+const parties: { statut: Statut; titre: string }[] = [
+  { statut: 'terminé', titre: 'Terminé' },
+  { statut: 'en cours', titre: 'En cours' },
+  { statut: 'à venir', titre: 'À venir' },
+];
+const groupes = parties
+  .map((partie) => ({
+    ...partie,
+    etapes: etapes.map((e, i) => ({ ...e, rang: i + 1 })).filter((e) => e.statut === partie.statut),
+  }))
+  .filter((g) => g.etapes.length > 0);
+const couleurs = { terminé: 't-ciel', 'en cours': 't-framboise', 'à venir': 'attente' };
+---
+
+<Base
+  titre="Avancement du projet, Gadia"
+  description="Les étapes de construction de Gadia : ce qui est terminé, en cours et à venir."
+>
+  <Ouverture titre="Où en est Gadia" couleur="rose">
+    <p>
+      Aucune fonction scolaire n’est encore utilisable. Il n’y a ni version à télécharger, ni
+      démonstration : nous construisons d’abord les fondations.
+    </p>
+  </Ouverture>
+
+  <div class="cadre section">
+    {groupes.map(({ titre, statut, etapes: liste }) => (
+      <section class="partie">
+        <h2>{titre}</h2>
+        <ol>
+          {liste.map(({ titre: etape, rang }) => (
+            <li class={couleurs[statut]} value={rang}>
+              <span class="rang">{rang}</span>
+              <span class="font-titre text-xl font-bold md:text-2xl">{etape}</span>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))}
+    <div class="partie">
+      <p class="text-douce hidden lg:block"></p>
+      <div class="max-w-[60ch]">
+        <p>Nous ne donnons pas de date. L’ordre des étapes 6 à 11 peut encore changer.</p>
+        <a class="bouton bg-prune mt-6 text-white" href={site.github}>
+          Suivre le projet sur GitHub
+        </a>
+      </div>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .partie {
+    display: grid;
+    gap: 1rem;
+    margin-bottom: 3rem;
+  }
+  .partie:last-child {
+    margin-bottom: 0;
+  }
+  ol {
+    display: grid;
+    gap: 6px;
+  }
+  li {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    border-radius: 6px;
+    padding: 1.1rem 1.25rem;
+    line-height: 1.25;
+  }
+  .t-framboise {
+    padding-block: 2.25rem;
+  }
+  .attente {
+    border: 2px dashed var(--encre-douce);
+  }
+  .rang {
+    flex: none;
+    width: 1.75rem;
+  }
+  @media (min-width: 64rem) {
+    .partie {
+      grid-template-columns: 16rem minmax(0, 1fr);
+      gap: 4rem;
+    }
+  }
+</style>
