@@ -1,0 +1,17 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "categories": {
+    "correctness": "error"
+  },
+  "ignorePatterns": ["dist", ".astro"],
+  "rules": {
+    "no-irregular-whitespace": [
+      "error",
+      {
+        "skipComments": true,
+        "skipTemplates": true,
+        "skipJSXText": true
+      }
+    ]
+  }
+}
